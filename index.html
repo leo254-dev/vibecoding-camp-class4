@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司內部點餐工具</title>
+    <!-- 引入自訂 CSS -->
+    <link rel="stylesheet" href="all.css">
+    <!-- Google Identity Services (GIS) 用於登入與授權 -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- 登入頁面 -->
+        <div id="login-view" class="view section-card active">
+            <h1 class="app-title">🍔 內部點餐系統</h1>
+            <p class="subtitle">請使用您的 Google 帳戶登入以繼續</p>
+            <div id="g_id_onload"
+                 data-context="signin"
+                 data-ux_mode="popup"
+                 data-callback="handleCredentialResponse"
+                 data-auto_prompt="false">
+            </div>
+            <!-- Google 登入按鈕容器 -->
+            <div class="login-btn-container">
+                <button id="custom-auth-btn" class="btn primary-btn">使用 Google 登入</button>
+            </div>
+            <p id="login-status-msg" class="status-msg"></p>
+        </div>
+
+        <!-- 主系統頁面 (登入後顯示) -->
+        <div id="main-view" class="view hidden">
+            <!-- 標頭列：顯示使用者資訊與登出 -->
+            <header id="app-header">
+                <div class="user-info">
+                    <span id="user-greeting">讀取中...</span>
+                    <span id="user-role-badge" class="badge"></span>
+                </div>
+                <button id="logout-btn" class="btn secondary-btn small-btn">登出</button>
+            </header>
+
+            <!-- 未獲授權視圖 -->
+            <div id="unauthorized-view" class="section-card hidden">
+                <div class="unauthorized-content">
+                    <h2>⚠️ 未獲授權</h2>
+                    <p>您的帳號不在允許的名單中，請聯繫管理員協助處理。</p>
+                </div>
+            </div>
+
+            <!-- 一般屬性/點餐視圖 (授權者可見) -->
+            <div id="member-view" class="hidden">
+                
+                <!-- 今日餐廳提示區塊 -->
+                <div id="today-restaurants-banner" class="banner section-card">
+                    <h2 class="section-title">🍴 今日開放餐廳</h2>
+                    <p id="today-restaurants-list">載入中...</p>
+                </div>
+
+                <!-- 點餐區塊 -->
+                <div class="section-card">
+                    <h2 class="section-title">📝 開始點餐</h2>
+                    <div id="menu-loading" class="loading-state">讀取菜單中...</div>
+                    <div id="menu-list" class="grid-container">
+                        <!-- 餐點卡片將透過 JS 動態生成於此 -->
+                    </div>
+                </div>
+
+                <!-- 確認今日訂單區塊 -->
+                <div class="section-card">
+                    <div class="title-with-action">
+                        <h2 class="section-title">📋 今日訂單總覽</h2>
+                        <button id="copy-orders-btn" class="btn secondary-btn small-btn outline">一鍵複製訂單</button>
+                    </div>
+                    <div id="orders-loading" class="loading-state hidden">讀取訂單中...</div>
+                    <div id="orders-list" class="orders-display">
+                        <!-- 訂單將動態生成於此 -->
+                    </div>
+                </div>
+            </div> <!-- 結束 member-view -->
+
+            <!-- 管理員專區 -->
+            <div id="admin-view" class="hidden">
+                <div class="admin-divider">以下為管理員專區</div>
+                
+                <!-- 設定今日餐廳 -->
+                <div class="section-card admin-card">
+                    <h2 class="section-title">⚙️ 設定今日開放餐廳</h2>
+                    <p class="section-desc">請勾選今天要開放點的餐廳，設定後會影響點餐清單</p>
+                    <div id="restaurant-config-options" class="checkbox-group">
+                        <!-- 選項由 JS 動態產生 -->
+                    </div>
+                    <button id="save-config-btn" class="btn primary-btn admin-action">儲存設定</button>
+                    <span id="config-status-msg" class="status-msg"></span>
+                </div>
+
+                <!-- 危險操作區：清空訂單 -->
+                <div class="section-card danger-card">
+                    <h2 class="section-title danger-text">⚠️ 危險操作</h2>
+                    <p class="section-desc">這將會清除「Orders」工作表中除了標題列之外的所有資料，請確認都已結單再操作。</p>
+                    <button id="clear-orders-btn" class="btn danger-btn">清空今日點餐</button>
+                </div>
+            </div> <!-- 結束 admin-view -->
+            
+        </div>
+    </div>
+
+    <!-- 載入主程式邏輯 -->
+    <script src="all.js"></script>
+</body>
+</html>

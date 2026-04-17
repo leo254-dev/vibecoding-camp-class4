@@ -1,0 +1,512 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+/* 
+ * 🎨 公司內部點餐工具 - 樣式表 (Q版可愛風格)
+ */
+
+/* === CSS 變數定義區 (Design Tokens) === */
+:root {
+    /* Q版色彩配置 - 柔和粉彩與高飽和點綴 */
+    --primary-color: #FF8BA0; /* 甜點粉 */
+    --primary-hover: #FF708A;
+    --secondary-color: #4BD4C6; /* 薄荷綠 */
+    --secondary-hover: #3BC2B4;
+    --danger-color: #FF7A7A; /* 珊瑚紅 */
+    --danger-hover: #FF5C5C;
+    
+    --bg-color: #FFF6F8;
+    --card-bg: #FFFFFF;
+    --text-main: #5C434A;
+    --text-muted: #A38C93;
+    --border-color: #FFE3EA;
+    
+    /* 大圓角與立體陰影 (Q版特徵) */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 30px;
+    
+    /* 卡通立體下沉陰影 */
+    --shadow-color: rgba(255, 139, 160, 0.15);
+    --shadow-sm: 0 4px 12px var(--shadow-color);
+    --shadow-md: 0 8px 24px var(--shadow-color);
+    
+    /* 漸變與微動畫過度 */
+    --transition-fast: 0.15s ease-out;
+    --transition-normal: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy 動態 */
+    
+    /* 圓潤字體優先，搭配微軟正黑體 */
+    --font-family: 'Nunito', "微軟正黑體", sans-serif;
+}
+
+/* === 基礎重置與佈局 === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* 可愛系網點背景 */
+    background-image: radial-gradient(#FFE3EA 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+}
+
+#app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* === 通用視圖與卡片樣式 === */
+.view {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: bounceIn var(--transition-normal);
+}
+
+.view.hidden {
+    display: none;
+}
+
+.section-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    /* 加入立體感：底部實色 border 或 實色影 */
+    box-shadow: 0 8px 0px #FFE3EA, var(--shadow-sm); 
+    padding: 28px;
+    border: 3px solid #FFF;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    position: relative;
+    top: 0;
+}
+
+.section-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 0px #FFE3EA, var(--shadow-md);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-desc {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* === 動畫 === */
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+/* === 登入頁面 === */
+#login-view {
+    margin-top: 8vh;
+    align-items: center;
+    text-align: center;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 40px 24px;
+}
+
+.app-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 0px #FFE3EA;
+}
+
+.subtitle {
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.login-btn-container {
+    margin-top: 24px;
+    width: 100%;
+}
+
+/* === 標頭與使用者資訊 === */
+#app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 6px 0px #FFE3EA;
+    margin-bottom: 12px;
+    border: 3px solid #FFF;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.badge {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background-color: #E2FBF8;
+    color: var(--secondary-color);
+    font-weight: 800;
+}
+
+.badge.admin {
+    background-color: #FFF0F0;
+    color: var(--danger-color);
+}
+
+/* === 按鈕設計 (遊戲風立體按鈕) === */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-family: inherit;
+    position: relative;
+    top: 0;
+}
+
+/* 按下時的微動畫：下沉且取消實色影 */
+.btn:active:not(:disabled) {
+    top: 4px;
+    box-shadow: 0 0 0 transparent !important;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none !important;
+    top: 0;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 0px #E56E87;
+}
+.primary-btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 4px 0px #31A59A;
+}
+.secondary-btn:hover:not(:disabled) {
+    background-color: var(--secondary-hover);
+}
+
+.secondary-btn.outline {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border: 3px solid var(--secondary-color);
+    box-shadow: 0 4px 0px #C7EFEA;
+}
+.secondary-btn.outline:hover:not(:disabled) {
+    background-color: #F0FCFA;
+}
+
+.danger-btn {
+    background-color: var(--danger-color);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    box-shadow: 0 4px 0px #D95F5F;
+}
+.danger-btn:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+}
+
+.small-btn {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    box-shadow: 0 3px 0px #31A59A;
+}
+
+/* === 今日餐廳 Banner === */
+.banner {
+    background: #FFF9C4; /* 小雞黃 */
+    border: none;
+    box-shadow: 0 6px 0px #FFF176;
+    text-align: center;
+}
+.banner .section-title {
+    justify-content: center;
+    color: #F57F17;
+}
+#today-restaurants-list {
+    font-size: 1.2rem;
+    color: #F57F17;
+    font-weight: 800;
+}
+
+/* === 點餐卡片網格佈局 === */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.menu-card {
+    background: var(--card-bg);
+    border: 3px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-fast);
+    position: relative;
+    top: 0;
+}
+
+.menu-card:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.02) rotate(-1deg);
+    box-shadow: 0 8px 16px var(--shadow-color);
+}
+
+.menu-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.item-name {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.item-price {
+    background: var(--secondary-color);
+    color: #FFF;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 2px 0px #31A59A;
+}
+
+.item-restaurant {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: inline-block;
+    background: #F3F4F6;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.note-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    background: #FAFAFA;
+    transition: all var(--transition-fast);
+}
+
+.note-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: #FFF;
+    box-shadow: 0 0 0 4px rgba(255, 139, 160, 0.2);
+}
+
+.order-btn {
+    margin-top: auto;
+    width: 100%;
+}
+
+/* === 訂單總覽 === */
+.title-with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.orders-display {
+    background: #FFFBF0;
+    border: 3px dashed #FCD34D;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    max-height: 350px;
+    overflow-y: auto;
+    font-family: 'Nunito', ui-monospace, SFMono-Regular, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #78350F;
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+/* === 管理員配置區塊 === */
+.admin-divider {
+    text-align: center;
+    margin: 40px 0 20px;
+    position: relative;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.admin-divider::before, .admin-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 35%;
+    height: 3px;
+    background-color: var(--border-color);
+    border-radius: 2px;
+}
+.admin-divider::before { left: 0; }
+.admin-divider::after { right: 0; }
+
+.admin-card {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    box-shadow: 0 8px 0px #BBF7D0;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: white;
+    padding: 10px 18px;
+    border: 3px solid #BBF7D0;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    transition: all var(--transition-fast);
+    box-shadow: 0 3px 0px #BBF7D0;
+}
+
+.checkbox-label:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0px #BBF7D0;
+}
+
+.checkbox-label:has(input:checked) {
+    border-color: var(--secondary-color);
+    background-color: #ECFDF5;
+    color: var(--secondary-color);
+    box-shadow: 0 3px 0px var(--secondary-color);
+}
+
+.checkbox-label input {
+    accent-color: var(--secondary-color);
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.danger-card {
+    border-color: #FECACA;
+    background: #FEF2F2;
+    box-shadow: 0 8px 0px #FECACA;
+}
+.danger-text {
+    color: var(--danger-color);
+}
+
+/* === 狀態與載入提示 === */
+.loading-state {
+    text-align: center;
+    padding: 30px;
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 1.2rem;
+    animation: pulse 1.5s infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.status-msg {
+    display: block;
+    margin-top: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.status-success { color: var(--secondary-color); }
+.status-error { color: var(--danger-color); }
+
+/* === 響應式調整 === */
+@media (max-width: 600px) {
+    #app-container {
+        padding: 16px;
+    }
+    .section-card {
+        padding: 20px;
+        box-shadow: 0 6px 0px #FFE3EA;
+    }
+    .title-with-action {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .title-with-action .btn {
+        width: 100%;
+    }
+    .app-title {
+        font-size: 1.8rem;
+    }
+}
